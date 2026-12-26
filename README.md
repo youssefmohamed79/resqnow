@@ -61,7 +61,7 @@ app/src/test/                  unit tests
 
 ## My contribution
 
-This is my project; I have been developing and experimenting with it. Parts of the code were written with AI assistance, so I do not present every line as hand-written.
+I wrote the Intent-based actions, the Bluetooth parts, and some of the layout, UI and UX. Other parts were built with AI assistance.
 
 ## Concepts the project exercises
 
