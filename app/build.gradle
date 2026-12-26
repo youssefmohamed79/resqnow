@@ -15,6 +15,11 @@ android {
         versionName '3.0'
     }
 
+    buildTypes {
+        // Signed with the debug key so it installs directly; a store release needs your own key.
+        release { signingConfig signingConfigs.debug }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11

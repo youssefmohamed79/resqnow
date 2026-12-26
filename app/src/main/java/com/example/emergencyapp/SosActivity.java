@@ -78,7 +78,7 @@ public class SosActivity extends BaseActivity {
     }
 
     private void showSentState() {
-        tvCountdown.setText("0");
+        tvCountdown.setVisibility(View.GONE);
         tvStatus.setText(status);
         btnCancel.setVisibility(View.GONE);
         btnCall.setVisibility(View.VISIBLE); // option to call emergency services

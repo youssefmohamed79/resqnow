@@ -24,6 +24,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends BaseActivity {
 
     // ----- Accelerometer (your part) -----
@@ -144,11 +147,17 @@ public class MainActivity extends BaseActivity {
 
         if (Profile.isSaved(this) && !askedPermissions) {
             askedPermissions = true;
-            ActivityCompat.requestPermissions(this, new String[]{
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
-                    Manifest.permission.SEND_SMS,
-                    Manifest.permission.CALL_PHONE}, 1);
+            // Ask only for what is missing; approximate location already counts as granted.
+            List<String> missing = new ArrayList<>();
+            if (!LocationHelper.hasPermission(this)) {
+                missing.add(Manifest.permission.ACCESS_FINE_LOCATION);
+                missing.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+            }
+            if (!granted(Manifest.permission.SEND_SMS)) missing.add(Manifest.permission.SEND_SMS);
+            if (!granted(Manifest.permission.CALL_PHONE)) missing.add(Manifest.permission.CALL_PHONE);
+            if (!missing.isEmpty()) {
+                ActivityCompat.requestPermissions(this, missing.toArray(new String[0]), 1);
+            }
         }
     }
 
