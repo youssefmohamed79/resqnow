@@ -1,3 +1,4 @@
 plugins {
     id 'com.android.application' version '8.13.2' apply false
 }
+// Gradle runs on JDK 21: see gradle/gradle-daemon-jvm.properties

@@ -40,7 +40,7 @@ public class Profile {
         String where = (link != null) ? "My location: " + link : "My location is unavailable.";
         StringBuilder message = new StringBuilder("EMERGENCY! ").append(situation);
         for (String[] field : new String[][]{{"Name", "name"}, {"Blood type", "blood"},
-                {"Allergies", "allergies"}, {"Conditions", "conditions"}}) {
+                {"Allergies", "allergies"}, {"Conditions", "conditions"}, {"Notes", "notes"}}) {
             String value = get(c, field[1]);
             if (!value.isEmpty()) message.append(' ').append(field[0]).append(": ").append(value).append('.');
         }

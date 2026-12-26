@@ -186,6 +186,7 @@ public class MainActivity extends BaseActivity {
         if (Profile.get(this, "contactPhone").isEmpty()) return "Add an SOS contact";
         if (!granted(Manifest.permission.SEND_SMS)) return "Allow SMS so SOS can be sent";
         if (!LocationHelper.hasPermission(this)) return "Allow location so help can find you";
+        if (!LocationHelper.isOn(this)) return "Location is switched off";
         return null;
     }
 
@@ -196,7 +197,8 @@ public class MainActivity extends BaseActivity {
     private void showReadiness() {
         String problem = problem();
         TextView ready = findViewById(R.id.tvReady);
-        ready.setText(problem == null ? "SOS ready. Your contact, SMS and location are set."
+        String location = LocationHelper.isPrecise(this) ? "location" : "approximate location";
+        ready.setText(problem == null ? "SOS ready. Your contact, SMS and " + location + " are set."
                 : problem + ". Tap to fix.");
         ready.setTextColor(ContextCompat.getColor(this, problem == null ? R.color.ok : R.color.warn));
     }
@@ -205,6 +207,9 @@ public class MainActivity extends BaseActivity {
         // No contact, or everything fine: edit the report. Otherwise the app's permission settings.
         if (problem() == null || Profile.get(this, "contactPhone").isEmpty()) {
             startActivity(new Intent(this, SetupActivity.class));
+        } else if (LocationHelper.hasPermission(this) && !LocationHelper.isOn(this)
+                && granted(Manifest.permission.SEND_SMS)) {
+            startSafely(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
         } else {
             startSafely(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.fromParts("package", getPackageName(), null)));

@@ -24,6 +24,15 @@ public class LocationHelper {
                 || granted(c, Manifest.permission.ACCESS_COARSE_LOCATION);
     }
 
+    public static boolean isOn(Context c) {
+        return LocationManagerCompat.isLocationEnabled(
+                (LocationManager) c.getSystemService(Context.LOCATION_SERVICE));
+    }
+
+    public static boolean isPrecise(Context c) {
+        return granted(c, Manifest.permission.ACCESS_FINE_LOCATION);
+    }
+
     private static boolean granted(Context c, String p) {
         return ContextCompat.checkSelfPermission(c, p) == PackageManager.PERMISSION_GRANTED;
     }
@@ -71,6 +80,7 @@ public class LocationHelper {
 
         String link = "https://maps.google.com/?q=" + best.getLatitude() + "," + best.getLongitude();
         long age = (SystemClock.elapsedRealtimeNanos() - best.getElapsedRealtimeNanos()) / 1_000_000;
+        if (!granted(c, Manifest.permission.ACCESS_FINE_LOCATION)) link += " (approximate)";
         return age > OLD_MS ? link + " (last known, " + age / 60000 + " min old)" : link;
     }
 }

@@ -35,6 +35,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
     private static final long SOS_COOLDOWN_MS = 60_000;
     private boolean sosArmed = true;
     private long lastSosTime = -SOS_COOLDOWN_MS;
+    private long lastLocationTime;
     private TextView tvSos;
 
     private ActivityResultLauncher<String[]> permissionLauncher;
@@ -177,7 +178,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
     // ----- Server callbacks (main thread) -----
     @Override
     public void onWaiting() {
-        tvStatus.setText("Waiting for the simulator to connect");
+        tvStatus.setText("Waiting for the heart-rate device to connect");
     }
 
     @Override
@@ -193,6 +194,11 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
     @Override
     public void onReading(HeartRateReading reading) {
         show(reading, "Last received: ");
+        // Keep the position fresh, so an alert much later does not send where you were.
+        if (SystemClock.elapsedRealtime() - lastLocationTime > 60_000) {
+            lastLocationTime = SystemClock.elapsedRealtime();
+            LocationHelper.warmUp(this);
+        }
         repository.save(reading);
         refreshHistory();   // runs after the save (same single background thread)
         checkForSos(reading.bpm);
