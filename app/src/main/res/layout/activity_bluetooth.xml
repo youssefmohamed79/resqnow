@@ -1,100 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:gravity="center"
-        android:letterSpacing="0.25"
-        android:text="BLUETOOTH"
-        android:textColor="#FFFFFF"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/btnOn"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/btn_green"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="BT ON"
-            android:textColor="#00251A"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnOff"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/btn_outline_red"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="BT OFF"
-            android:textColor="#FF8A80"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <TextView
-            android:id="@+id/btnList"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/btn_dark"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="PAIRED"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnScan"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_margin="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/btn_blue"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="SCAN"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <ListView
-        android:id="@+id/listViewDevices"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="12dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_input"
-        android:divider="#2A3B66"
-        android:dividerHeight="1dp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+    android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+    app:navigationIcon="@drawable/ic_back" app:navigationContentDescription="Back" app:title="Bluetooth devices"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp"><com.google.android.material.button.MaterialButton android:id="@+id/btnOn" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="4dp" android:text="Turn on"/><com.google.android.material.button.MaterialButton android:id="@+id/btnOff" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="4dp" android:text="Turn off"/></LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp"><com.google.android.material.button.MaterialButton android:id="@+id/btnList" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="4dp" android:text="Paired"/><com.google.android.material.button.MaterialButton android:id="@+id/btnScan" style="@style/Widget.Material3.Button" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:layout_margin="4dp" android:text="Scan"/></LinearLayout>
+<TextView android:id="@+id/tvBtState" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="14sp" android:textColor="@color/muted" android:padding="16dp" android:accessibilityLiveRegion="polite"/>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+    <ListView android:id="@+id/listViewDevices" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@color/outline" android:dividerHeight="1dp"/>
+    <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="32dp" android:text="Tap Scan to find nearby devices, or Paired to see ones you already use." android:textColor="@color/muted" android:textSize="15sp"/>
+</FrameLayout>
 </LinearLayout>

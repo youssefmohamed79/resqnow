@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Car breakdown: what to do" android:textSize="20sp" android:textColor="@color/on_bg" android:textStyle="bold"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1.  Turn on your hazard lights." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2.  Slowly move the car to the side of the road." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3.  Turn off the engine and pull the handbrake." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="4.  Put on a reflective vest if you have one." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="5.  Place the warning triangle behind the car." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="6.  Get out on the side away from traffic and stand far from the road." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="7.  Call roadside assistance or a relative." android:textSize="16sp" android:textColor="@color/on_bg" android:layout_marginTop="14dp"/>
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -6,11 +6,13 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.IntentCompat;
+
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 public class CarActivity extends BaseActivity {
 
@@ -21,12 +23,17 @@ public class CarActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_car);
+        LocationHelper.warmUp(this);
+        if (savedInstanceState != null) {
+            photoUri = IntentCompat.getParcelableExtra(
+                    new Intent().putExtras(savedInstanceState), "photoUri", Uri.class);
+        }
 
         // Runs when the camera app comes back to us.
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), result -> {
                     if (result.getResultCode() == RESULT_OK) {
-                        Toast.makeText(this, "Photo saved in Pictures/EmergencyApp", Toast.LENGTH_LONG).show();
+                        say("Photo saved in Pictures/EmergencyApp");
                     } else if (photoUri != null) {
                         getContentResolver().delete(photoUri, null, null); // user cancelled -> remove empty file
                     }
@@ -59,7 +66,7 @@ public class CarActivity extends BaseActivity {
 
         photoUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
         if (photoUri == null) {
-            Toast.makeText(this, "Could not create photo file", Toast.LENGTH_SHORT).show();
+            say("Could not create the photo file");
             return;
         }
 
@@ -68,14 +75,15 @@ public class CarActivity extends BaseActivity {
         try {
             cameraLauncher.launch(camera);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No camera app found", Toast.LENGTH_SHORT).show();
+            getContentResolver().delete(photoUri, null, null);
+            say("No camera app found");
         }
     }
 
     private void callRelative() {
         String phone = Profile.get(this, "contactPhone");
         if (phone.isEmpty()) {
-            Toast.makeText(this, "No SOS contact saved. Edit your Medical Report.", Toast.LENGTH_LONG).show();
+            say("No SOS contact saved. Edit your Medical Report.");
             return;
         }
         startSafely(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone)));
@@ -84,7 +92,7 @@ public class CarActivity extends BaseActivity {
     private void shareLocation() {
         String phone = Profile.get(this, "contactPhone");
         if (phone.isEmpty()) {
-            Toast.makeText(this, "No SOS contact saved. Edit your Medical Report.", Toast.LENGTH_LONG).show();
+            say("No SOS contact saved. Edit your Medical Report.");
             return;
         }
         Intent sms = new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + phone));
@@ -93,24 +101,15 @@ public class CarActivity extends BaseActivity {
     }
 
     private void showBreakdownTips() {
-        new AlertDialog.Builder(this)
-                .setTitle("Car breakdown - what to do")
-                .setMessage("1. Turn on your hazard lights.\n"
-                        + "2. Slowly move the car to the side of the road.\n"
-                        + "3. Turn off the engine and pull the handbrake.\n"
-                        + "4. Put on a reflective vest if you have one.\n"
-                        + "5. Place the warning triangle behind the car.\n"
-                        + "6. Get out on the side away from traffic and stand far from the road.\n"
-                        + "7. Call roadside assistance or a relative.")
-                .setPositiveButton("OK", null)
-                .show();
+        BottomSheetDialog sheet = new BottomSheetDialog(this);
+        sheet.setContentView(R.layout.sheet_breakdown);
+        sheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        sheet.show();
     }
 
-    private void startSafely(Intent intent) {
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No app found to do this", Toast.LENGTH_SHORT).show();
-        }
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putParcelable("photoUri", photoUri);
     }
 }

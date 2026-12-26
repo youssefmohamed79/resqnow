@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
 
@@ -21,7 +22,8 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="Emergency App"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="ResQNow"
         android:supportsRtl="true"
         android:theme="@style/Theme.EmergencyApp">
 
@@ -34,7 +36,10 @@
         <activity android:name=".SetupActivity" />
         <activity android:name=".ServiceActivity" />
         <activity android:name=".CarActivity" />
-        <activity android:name=".SosActivity" />
+        <!-- configChanges: rotating must not restart the countdown -->
+        <activity
+            android:name=".SosActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />
         <!-- configChanges: rotating the phone will NOT restart this screen, so the Bluetooth connection survives -->
         <activity
             android:name=".BluetoothActivity"

@@ -38,9 +38,12 @@ public class Profile {
     public static String buildHelpMessage(Context c, String situation) {
         String link = LocationHelper.getLocationLink(c);
         String where = (link != null) ? "My location: " + link : "My location is unavailable.";
-        return "EMERGENCY! " + situation + " I need help. "
-                + "Name: " + get(c, "name") + ". "
-                + "Blood type: " + get(c, "blood") + ". "
-                + where;
+        StringBuilder message = new StringBuilder("EMERGENCY! ").append(situation);
+        for (String[] field : new String[][]{{"Name", "name"}, {"Blood type", "blood"},
+                {"Allergies", "allergies"}, {"Conditions", "conditions"}}) {
+            String value = get(c, field[1]);
+            if (!value.isEmpty()) message.append(' ').append(field[0]).append(": ").append(value).append('.');
+        }
+        return message.append(' ').append(where).toString();
     }
 }

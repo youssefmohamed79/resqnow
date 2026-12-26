@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.google.android.material.textfield.TextInputLayout;
 
 public class SetupActivity extends BaseActivity {
 
@@ -38,8 +39,12 @@ public class SetupActivity extends BaseActivity {
         String name = etName.getText().toString().trim();
         String phone = etContactPhone.getText().toString().trim();
 
-        if (name.isEmpty() || phone.isEmpty()) {
-            Toast.makeText(this, "Name and SOS contact phone are required", Toast.LENGTH_SHORT).show();
+        TextInputLayout tilName = findViewById(R.id.tilName);
+        TextInputLayout tilPhone = findViewById(R.id.tilContactPhone);
+        tilName.setError(name.isEmpty() ? "Enter your name" : null);
+        tilPhone.setError(SosRules.isValidPhone(phone) ? null : "Enter a phone number with 3 to 15 digits");
+        if (tilName.getError() != null || tilPhone.getError() != null) {
+            (tilName.getError() != null ? etName : etContactPhone).requestFocus();
             return;
         }
 
@@ -51,7 +56,7 @@ public class SetupActivity extends BaseActivity {
                 etContactName.getText().toString().trim(),
                 phone);
 
-        Toast.makeText(this, "Medical Report saved", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Medical Report saved", Toast.LENGTH_SHORT).show(); // stays visible after finish()
         finish(); // go back to the main screen
     }
 }

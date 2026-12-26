@@ -1,69 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:letterSpacing="0.2"
-        android:text="SENDING SOS IN"
-        android:textColor="#FF8A80"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/tvCountdown"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="5"
-        android:textColor="#FF5252"
-        android:textSize="140sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="28dp"
-        android:gravity="center"
-        android:textColor="#FFFFFF"
-        android:textSize="19sp" />
-
-    <TextView
-        android:id="@+id/btnCancel"
-        android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:background="@drawable/btn_outline_red"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:letterSpacing="0.2"
-        android:text="CANCEL"
-        android:textColor="#FF8A80"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/btnCallAmbulance"
-        android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:background="@drawable/btn_green"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:letterSpacing="0.1"
-        android:text="📞  CALL AMBULANCE (123)"
-        android:textColor="#00251A"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:visibility="gone" />
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:padding="24dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Emergency SOS" android:textSize="22sp" android:textColor="@color/danger_text" android:gravity="center" android:textStyle="bold"/>
+<TextView android:id="@+id/tvCountdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="5" android:textSize="128sp" android:textColor="@color/on_bg" android:gravity="center" android:textStyle="bold" android:accessibilityLiveRegion="polite"/>
+<TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Your message is sent when this reaches 0." android:textSize="18sp" android:textColor="@color/on_bg" android:gravity="center" android:layout_marginBottom="32dp" android:accessibilityLiveRegion="assertive"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnCancel" style="@style/Big" android:text="Cancel" android:backgroundTint="@color/on_bg" android:textColor="@color/bg" android:minHeight="80dp"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnCallAmbulance" style="@style/Big" android:text="Call ambulance (123)" app:icon="@drawable/ic_call" android:visibility="gone"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnCallContact" style="@style/Big.Tonal" android:text="Call my SOS contact" app:icon="@drawable/ic_person" android:layout_marginTop="8dp" android:visibility="gone"/>
 </LinearLayout>
 </ScrollView>

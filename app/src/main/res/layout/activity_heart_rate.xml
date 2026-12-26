@@ -1,110 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="HEART RATE MONITOR"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp" />
-
-        <TextView
-            android:id="@+id/tvBpm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="-- BPM"
-            android:textColor="#FF5252"
-            android:textSize="64sp" android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvCategory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Waiting for data"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tvTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text=""
-            android:textColor="#8FA3C7"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/tvBtStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Not listening"
-            android:textColor="#00E5FF"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/tvDevice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Device: none"
-            android:textColor="#8FA3C7"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/tvSos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:textColor="#FF5252"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnHeartListen"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/btn_neon"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="LISTEN FOR HEART RATE"
-            android:textColor="#001018"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvCount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text=""
-            android:textColor="#8FA3C7"
-            android:textSize="13sp" />
-
-        <LinearLayout
-            android:id="@+id/debugContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvReadings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false" />
-    </LinearLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+    android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+    app:navigationIcon="@drawable/ic_back" app:navigationContentDescription="Back" app:title="Heart rate monitor"/>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" >
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp"><TextView android:id="@+id/tvBpm" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-- BPM" android:textSize="56sp" android:textColor="@color/heart" android:gravity="center" android:textStyle="bold"/><TextView android:id="@+id/tvCategory" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Waiting for data" android:textSize="16sp" android:textColor="@color/on_bg" android:gravity="center"/><TextView android:id="@+id/tvTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="@color/muted" android:gravity="center"/></LinearLayout>
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<TextView android:id="@+id/tvBtStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Not listening" android:textSize="16sp" android:textColor="@color/accent" android:gravity="center" android:layout_marginTop="16dp"/>
+<TextView android:id="@+id/tvDevice" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Device: none" android:textSize="14sp" android:textColor="@color/muted" android:gravity="center"/>
+<TextView android:id="@+id/tvSos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="16sp" android:textColor="@color/danger_text" android:gravity="center" android:layout_marginTop="8dp" android:textStyle="bold" android:accessibilityLiveRegion="assertive"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/btnHeartListen" style="@style/Big" android:text="Listen for heart rate" android:layout_marginTop="12dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Alerts your SOS contact below 60 or above 120 BPM. Not a medical device." android:textSize="13sp" android:textColor="@color/muted" android:gravity="center" android:layout_marginTop="12dp"/>
+<TextView android:id="@+id/tvCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="15sp" android:textColor="@color/on_bg" android:layout_marginTop="24dp" android:textStyle="bold"/>
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/rvReadings" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
+<LinearLayout android:id="@+id/debugContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="32dp"/>
+</LinearLayout>
 </androidx.core.widget.NestedScrollView>
+</LinearLayout>

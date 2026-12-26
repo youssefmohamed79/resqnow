@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0A0F1E</color>
+    <color name="surface">#131B31</color>
+    <color name="surface_high">#1C2644</color>
+    <color name="outline">#2E3C62</color>
+    <color name="on_bg">#F2F5FF</color>
+    <color name="muted">#A9B5D6</color>
+    <color name="accent">#5CD6E8</color>
+    <color name="on_accent">#00262C</color>
+    <color name="sos">#E5383B</color>
+    <color name="sos_ring">#40E5383B</color>
+    <color name="on_sos">#FFFFFF</color>
+    <color name="danger_text">#FF8A8C</color>
+    <color name="ok">#6EE7A8</color>
+    <color name="warn">#FFC46B</color>
+    <color name="police">#8AB4FF</color>
+    <color name="fire">#FFB266</color>
+    <color name="hospital">#6EE7A8</color>
+    <color name="car">#C7B3FF</color>
+    <color name="heart">#FF8A9A</color>
+    <color name="bluetooth">#7FC4FF</color>
+    <color name="launcher_bg">#000000</color>
+</resources>

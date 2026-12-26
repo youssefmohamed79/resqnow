@@ -1,15 +1,16 @@
 package com.example.emergencyapp;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 
 // Shared by Police, Fire Department and Hospital.
 public class ServiceActivity extends BaseActivity {
+
+    private String situation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,27 +24,29 @@ public class ServiceActivity extends BaseActivity {
         // Egypt numbers - change them if you need other ones.
         final String number;
         String title;
-        String icon;
+        int icon;
         final String situation;
 
         switch (type) {
             case "fire":
-                number = "180"; title = "Fire Department"; icon = "🚒";
+                number = "180"; title = "Fire Department"; icon = R.drawable.ic_fire;
                 situation = "There is a fire.";
                 break;
             case "hospital":
-                number = "123"; title = "Hospital / Ambulance"; icon = "🏥";
+                number = "123"; title = "Hospital / Ambulance"; icon = R.drawable.ic_hospital;
                 situation = "I need medical help.";
                 break;
             default:
-                number = "122"; title = "Police"; icon = "🚓";
+                number = "122"; title = "Police"; icon = R.drawable.ic_police;
                 situation = "I need the police.";
                 break;
         }
 
-        ((TextView) findViewById(R.id.tvIcon)).setText(icon);
+        ((ImageView) findViewById(R.id.ivIcon)).setImageResource(icon);
         ((TextView) findViewById(R.id.tvTitle)).setText(title);
-        ((TextView) findViewById(R.id.tvNumber)).setText("Number: " + number);
+        ((TextView) findViewById(R.id.tvNumber)).setText(number);
+        this.situation = situation;
+        LocationHelper.warmUp(this);
 
         // Implicit intent #1: "somebody who can dial, please dial this number".
         findViewById(R.id.btnDial).setOnClickListener(v -> {
@@ -59,11 +62,10 @@ public class ServiceActivity extends BaseActivity {
         });
     }
 
-    private void startSafely(Intent intent) {
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "No app found to do this", Toast.LENGTH_SHORT).show();
-        }
+    // onResume so the preview picks up a location that arrived after the screen opened.
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ((TextView) findViewById(R.id.tvPreview)).setText(Profile.buildHelpMessage(this, situation));
     }
 }

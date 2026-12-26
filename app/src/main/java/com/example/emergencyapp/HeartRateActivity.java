@@ -63,6 +63,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
         server = new HeartRateServer(adapter, this);
         repository = new HeartRateRepository(this);
         repository.deleteOlderThanDays(7);
+        LocationHelper.warmUp(this);
 
         permissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestMultiplePermissions(), result -> {
@@ -125,7 +126,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
             return;
         }
         listening = true;
-        btnListen.setText("STOP LISTENING");
+        btnListen.setText("Stop listening");
         tvStatus.setText("Starting server...");
         server.start();
     }
@@ -143,7 +144,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
         connected = false;
         tvStatus.setText(message);
         tvDevice.setText("Device: none");
-        btnListen.setText("LISTEN FOR HEART RATE");
+        btnListen.setText("Listen for heart rate");
     }
 
     private void refreshHistory() {
@@ -198,7 +199,7 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
     }
 
     private void checkForSos(int bpm) {
-        boolean abnormal = bpm < 60 || bpm > 120;
+        boolean abnormal = SosRules.isAbnormalHeartRate(bpm);
         if (!abnormal) {
             sosArmed = true;                 // back to normal -> ready for the next episode
             return;
@@ -208,7 +209,10 @@ public class HeartRateActivity extends BaseActivity implements HeartRateServer.L
         sosArmed = false;
         lastSosTime = now;
         String reason = "Automatic alert: heart rate is " + bpm + " BPM.";
-        tvSos.setText(SosHelper.sosNow(this, reason) + " (" + bpm + " BPM)");
+        tvSos.setText("Heart rate " + bpm + " BPM. Sending SOS…");
+        SosHelper.sendSms(this, reason, (ok, message) -> tvSos.setText(message + " (" + bpm + " BPM)"));
+        String phone = Profile.get(this, "contactPhone");
+        if (!phone.isEmpty() && !SosHelper.call(this, phone)) say("The call could not start");
     }
 
     @Override

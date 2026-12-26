@@ -3,6 +3,9 @@ package com.example.emergencyapp;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.provider.Settings;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -15,8 +18,11 @@ import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+
+import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends BaseActivity {
 
@@ -45,13 +51,16 @@ public class MainActivity extends BaseActivity {
             @Override
             public void onSensorChanged(SensorEvent sensorEvent) {
                 // values[0] = x axis (left/right), values[1] = y axis (up/down)
-                boolean landscapeNow = Math.abs(sensorEvent.values[0]) > Math.abs(sensorEvent.values[1]);
+                float tilt = Math.abs(sensorEvent.values[0]) - Math.abs(sensorEvent.values[1]);
+                // A phone lying flat gives two near-zero values; ignore that noise.
+                if (Math.abs(tilt) < 4) return;
+                boolean landscapeNow = tilt > 0;
 
                 // Only act when the mode really changed (this event fires many times per second).
                 if (landscapeNow != isLandscape) {
                     isLandscape = landscapeNow;
                     if (landscapeNow) {
-                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
                     } else {
                         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
                     }
@@ -60,20 +69,34 @@ public class MainActivity extends BaseActivity {
         };
 
         drawer = findViewById(R.id.drawerLayout);
-        tvDrawerName = findViewById(R.id.tvDrawerName);
 
         // First launch: no Medical Report yet -> go to the setup screen.
-        if (!Profile.isSaved(this)) {
+        if (savedInstanceState != null) askedPermissions = savedInstanceState.getBoolean("asked");
+        isLandscape = getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        if (!Profile.isSaved(this) && savedInstanceState == null) {
             startActivity(new Intent(this, SetupActivity.class));
         }
 
         // ----- Sidebar -----
         findViewById(R.id.btnMenu).setOnClickListener(v -> drawer.openDrawer(GravityCompat.START));
 
-        findViewById(R.id.menuEditMedical).setOnClickListener(v -> {
+        NavigationView nav = findViewById(R.id.navView);
+        tvDrawerName = nav.getHeaderView(0).findViewById(R.id.tvDrawerName);
+        nav.setNavigationItemSelectedListener(item -> {
             drawer.closeDrawer(GravityCompat.START);
-            startActivity(new Intent(this, SetupActivity.class));
+            int id = item.getItemId();
+            if (id == R.id.menuPolice) openService("police");
+            else if (id == R.id.menuFire) openService("fire");
+            else if (id == R.id.menuHospital) openService("hospital");
+            else if (id == R.id.menuCar) startActivity(new Intent(this, CarActivity.class));
+            else if (id == R.id.menuHeart) startActivity(new Intent(this, HeartRateActivity.class));
+            else if (id == R.id.menuBluetooth) startActivity(new Intent(this, BluetoothActivity.class));
+            else startActivity(new Intent(this, SetupActivity.class));
+            return true;
         });
+
+        findViewById(R.id.cardReady).setOnClickListener(v -> fixReadiness());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -113,16 +136,33 @@ public class MainActivity extends BaseActivity {
                     SensorManager.SENSOR_DELAY_NORMAL);
         }
 
+        LocationHelper.warmUp(this);
+
         String name = Profile.get(this, "name");
         tvDrawerName.setText(name.isEmpty() ? "No name yet" : name);
+        showReadiness();
 
         if (Profile.isSaved(this) && !askedPermissions) {
             askedPermissions = true;
             ActivityCompat.requestPermissions(this, new String[]{
                     Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.SEND_SMS,
                     Manifest.permission.CALL_PHONE}, 1);
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        LocationHelper.warmUp(this);
+        showReadiness();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("asked", askedPermissions);
     }
 
     @Override
@@ -130,6 +170,36 @@ public class MainActivity extends BaseActivity {
         super.onPause();
         // Stop listening when the screen is hidden -> saves battery.
         sensorManager.unregisterListener(acclEventListener);
+    }
+
+    // What would stop an SOS from working right now, or null when everything is ready.
+    private String problem() {
+        if (Profile.get(this, "contactPhone").isEmpty()) return "Add an SOS contact";
+        if (!granted(Manifest.permission.SEND_SMS)) return "Allow SMS so SOS can be sent";
+        if (!LocationHelper.hasPermission(this)) return "Allow location so help can find you";
+        return null;
+    }
+
+    private boolean granted(String permission) {
+        return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void showReadiness() {
+        String problem = problem();
+        TextView ready = findViewById(R.id.tvReady);
+        ready.setText(problem == null ? "SOS ready. Your contact, SMS and location are set."
+                : problem + ". Tap to fix.");
+        ready.setTextColor(ContextCompat.getColor(this, problem == null ? R.color.ok : R.color.warn));
+    }
+
+    private void fixReadiness() {
+        // No contact, or everything fine: edit the report. Otherwise the app's permission settings.
+        if (problem() == null || Profile.get(this, "contactPhone").isEmpty()) {
+            startActivity(new Intent(this, SetupActivity.class));
+        } else {
+            startSafely(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null)));
+        }
     }
 
     private void openService(String type) {

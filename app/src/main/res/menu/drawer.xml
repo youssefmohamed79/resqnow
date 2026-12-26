@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menuPolice" android:icon="@drawable/ic_police" android:title="Police"/>
+    <item android:id="@+id/menuFire" android:icon="@drawable/ic_fire" android:title="Fire department"/>
+    <item android:id="@+id/menuHospital" android:icon="@drawable/ic_hospital" android:title="Ambulance"/>
+    <item android:id="@+id/menuCar" android:icon="@drawable/ic_car" android:title="Car help"/>
+    <item android:id="@+id/menuHeart" android:icon="@drawable/ic_heart" android:title="Heart rate monitor"/>
+    <item android:id="@+id/menuBluetooth" android:icon="@drawable/ic_bluetooth" android:title="Bluetooth devices"/>
+    <item android:id="@+id/menuEditMedical" android:icon="@drawable/ic_person" android:title="Edit Medical Report"/>
+</menu>
