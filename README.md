@@ -4,12 +4,12 @@ An Android emergency-assistance app in Java: one SOS button, quick access to eme
 
 <p>
   <img src="docs/screenshots/home.png" width="200" alt="Home screen with SOS button">
-  <img src="docs/screenshots/sos-sent.png" width="200" alt="SOS sent confirmation">
+  <img src="docs/screenshots/sos-countdown.png" width="200" alt="SOS countdown with cancel button">
   <img src="docs/screenshots/car-help.png" width="200" alt="Car help screen">
   <img src="docs/screenshots/heart-rate.png" width="200" alt="Heart-rate screen in debug mock mode">
 </p>
 
-*Screenshots are from an Android emulator with test data.*
+*Screenshots are from an Android emulator with test data, taken on an earlier debug build, so some wording differs.*
 
 > **Not a medical device and not a replacement for emergency services.** Heart-rate alerts are a demonstration driven by simulated data.
 
@@ -79,7 +79,7 @@ Activities and Intents, runtime permissions, delivery callbacks for SMS, sensor 
 ## Setup and run
 
 1. Clone the repository and open it in Android Studio.
-2. Let Gradle sync (AGP 8.13).
+2. Let Gradle sync using **Gradle 8.13** (Android Gradle Plugin 8.13.2). A build with Gradle 9.6.0 failed.
 3. Run on a device or emulator, and grant the SMS, phone, location and Bluetooth permissions when asked.
 
 To try heart-rate alerts on an emulator, open **Heart Rate**, start the mock receiver, run `adb forward tcp:8765 tcp:8765` if the simulator is not on the same emulator, and use the simulator's debug connect button.
